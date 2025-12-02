@@ -1,0 +1,195 @@
+:root{
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #2563eb; /* bleu */
+  --accent-2: #06b6d4; /* cyan secondaire */
+  --danger: #ef4444;
+  --glass: rgba(255,255,255,0.6);
+  --radius: 10px;
+  --shadow: 0 6px 18px rgba(16,24,40,0.08);
+  --max-width: 980px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+}
+
+/* Page layout */
+.app-wrapper{
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fafc 0%, var(--bg) 100%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 20px;
+  box-sizing: border-box;
+}
+
+/* Card containing the form + table */
+.card{
+  width: 100%;
+  max-width: var(--max-width);
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Form layout */
+.form-row{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.agename{
+  margin-top: 20px;
+    display: flex;
+  gap: 15px;
+  align-items: center;
+  
+  margin-bottom: 16px;
+}
+
+.form-row .search,
+.form-row .input{
+  flex: 1 1 180px;
+  min-width: 140px;
+  background-color: #2563eb;
+}
+
+input[type="search"],
+input[type="text"],
+input[type="number"]{
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e6e9ef;
+  background: linear-gradient(180deg, var(--glass), rgba(255,255,255,0.9));
+  box-sizing: border-box;
+  font-size: 14px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+input[type="search"]:focus,
+input[type="text"]:focus,
+input[type="number"]:focus{
+  outline: none;
+  border-color: var(--accent-2);
+  box-shadow: 0 4px 12px rgba(6,182,212,0.12);
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform .06s ease, box-shadow .12s ease;
+}
+
+.btn-primary{
+  background: linear-gradient(90deg, var(--accent), #1e40af);
+  color: white;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.12);
+}
+
+.btn-primary:disabled{
+  opacity: 0.52;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-primary:not(:disabled):active{
+  transform: translateY(1px);
+}
+
+/* Table styling */
+.table-wrap{
+  overflow-x: auto;
+  margin-top: 18px;
+}
+
+table{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 560px;
+}
+
+thead td{
+  text-align: left;
+  font-weight: 700;
+  padding: 12px 14px;
+  color: var(--muted);
+  border-bottom: 1px solid #eef2f7;
+}
+
+tbody tr{
+  transition: background .12s ease;
+}
+
+tbody tr:nth-child(even){
+  background: #fbfdff;
+}
+
+tbody td{
+  padding: 12px 14px;
+  border-bottom: 1px solid #f3f6fa;
+  color: #111827;
+}
+
+/* Action button inside row */
+.row-btn{
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #f1f5f9;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.row-btn:hover{
+  background: rgba(37,99,235,0.06);
+  border-color: rgba(37,99,235,0.12);
+}
+
+/* Danger / delete */
+.row-btn-danger{
+  color: var(--danger);
+  border: 1px solid rgba(239,68,68,0.08);
+}
+
+.row-info{
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Empty state row */
+.empty-row td{
+  text-align: center;
+  padding: 28px;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 720px){
+  .form-row{
+    gap: 8px;
+  }
+  .card{ padding: 14px; }
+  thead td, tbody td{ padding: 10px; font-size: 13px; }
+}
+
+/* Small helpers */
+.label{
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  display: inline-block;
+}
